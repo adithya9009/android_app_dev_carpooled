@@ -56,4 +56,31 @@ Pallavaram, Chromepet, Pammal, Guindy, Velachery, Chennai Airport and Adambakkam
 
 ## Current status
 
-Planning documentation is in place. The Android Gradle project has not yet been generated. Begin with Milestone 0 in docs/ROADMAP.md: inspect the Codespaces toolchain, create the minimal Android project, and verify a debug build before adding product features.
+Milestone 1 shell is implemented with four Compose destinations, persistent bottom navigation, and a Material 3 light/dark design system.
+
+Milestone 2 adds the immutable domain models, repository contracts, Chennai fixtures, deterministic journey filtering, and in-memory mock repositories. The UI remains unchanged.
+
+Milestone 2.1 centralizes repository ownership and makes booking mutations atomic under a shared in-memory lock.
+
+Milestone 3 adds the MapLibre-based Discover map, MapTiler configuration, journey markers, and map/list filtering. Live map-tile verification on the test device remains pending.
+
+## Build
+
+Use JDK 25 and Android SDK 36:
+
+```powershell
+# Ensure JAVA_HOME points to JDK 25 and ANDROID_HOME points to Android SDK 36.
+.\gradlew.bat testDebugUnitTest
+.\gradlew.bat assembleDebug
+```
+
+## MapTiler demo map
+
+The Discover map uses the MapTiler `streets-v4` style. Configure a MapTiler API
+key locally as `maptiler.apiKey=...` in the ignored `local.properties` file, or
+set the `MAPTILER_API_KEY` environment variable before building. The key is
+packaged in the client APK and is extractable. Apply suitable usage restrictions
+and monitor its quota in MapTiler Cloud. Without a key, Discover keeps the journey list
+available and shows a map-unavailable message.
+MapTiler's free plan is non-commercial; reassess the provider plan before any
+commercial launch.
